@@ -21,7 +21,8 @@ declare -A handles
 for image in "groceries" "salad_bowl" "sheet_pan_dinner" "strawberries"; do
     echo "Uploading $image"
 
-    file_length=$(stat -f%z "public/$image.jpg")
+    file_length=$(wc -c < "public/$image.jpg") || exit 1
+    file_length=${file_length//[[:space:]]/}
 
     response=$(curl -s -X POST "https://graph.facebook.com/${APIVERSION}/${APPID}/uploads?file_name=${image}.jpg&file_length=${file_length}&file_type=image/jpg&access_token=${APPTOKEN}")
 
