@@ -48,6 +48,21 @@ test("interactive replies preserve their routing type and have no text body", ()
   assert.equal(message.type, "reply-offer");
 });
 
+test("list replies use the existing fallback routing", () => {
+  const message = new Message({
+    id: "wamid.list-message",
+    from: "test-sender",
+    type: "interactive",
+    interactive: {
+      type: "list_reply",
+      list_reply: { id: "sample-row", title: "Sample row" },
+    },
+  });
+
+  assert.equal(message.type, "unknown");
+  assert.equal(message.textBody, null);
+});
+
 test("messages with incomplete optional metadata use null values", () => {
   const message = new Message({
     id: "wamid.incomplete-message",

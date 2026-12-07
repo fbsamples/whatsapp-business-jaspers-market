@@ -16,12 +16,10 @@ module.exports = class Message {
         ? rawMessage.text.body
         : null;
 
-    let type = rawMessage.type;
-    if (type === 'interactive') {
-      this.type = rawMessage.interactive.button_reply.id;
-    } else {
-      this.type = 'unknown'
-    }
+    this.type =
+      rawMessage.type === 'interactive'
+        ? (rawMessage.interactive?.button_reply?.id ?? 'unknown')
+        : 'unknown';
 
     this.senderPhoneNumber = rawMessage.from;
   }
